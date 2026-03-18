@@ -70,6 +70,22 @@ class _MyHomePageState extends State<MyHomePage> {
         close: 123,
         label: '10월',
       ),
+      CandleData(
+        x: 10,
+        open: 123,
+        high: 128,
+        low: 120,
+        close: 125,
+        label: '11월',
+      ),
+      CandleData(
+        x: 11,
+        open: 125,
+        high: 130,
+        low: 122,
+        close: 128,
+        label: '12월',
+      ),
     ];
   }
 

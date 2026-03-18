@@ -51,7 +51,8 @@ class CandleChartPainter extends CustomPainter {
 
     // X 좌표 계산
     double indexToX(int index) {
-      return leftPadding + (chartWidth / (data.length - 1)) * index;
+      final spacing = chartWidth / data.length;
+      return leftPadding + spacing / 2 + spacing * index;
     }
 
     // 그리기 도구 설정
@@ -110,7 +111,7 @@ class CandleChartPainter extends CustomPainter {
     );
 
     // X축 레이블 및 수직 그리드라인
-    final labelInterval = (data.length / 6).ceil();
+    final labelInterval = 1; // 모든 월을 표시
     for (int i = 0; i < data.length; i += labelInterval) {
       final x = indexToX(i);
       final label = data[i].label ?? i.toString();
