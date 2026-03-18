@@ -118,7 +118,7 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
             const SizedBox(height: 16),
             SizedBox(
-              height: 400,
+              height: 450,
               child: CandlestickChart(
                 data: candleData,
                 upColor: const Color(0xFFE53935),

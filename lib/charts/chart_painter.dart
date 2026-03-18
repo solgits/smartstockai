@@ -35,9 +35,9 @@ class CandleChartPainter extends CustomPainter {
 
     // 여백 설정
     const leftPadding = 60.0;
-    const rightPadding = 20.0;
+    const rightPadding = 50.0;
     const topPadding = 20.0;
-    const bottomPadding = 50.0;
+    const bottomPadding = 70.0;
 
     final chartWidth = size.width - leftPadding - rightPadding;
     final chartHeight = size.height - topPadding - bottomPadding;
@@ -51,8 +51,10 @@ class CandleChartPainter extends CustomPainter {
 
     // X 좌표 계산
     double indexToX(int index) {
-      final spacing = chartWidth / data.length;
-      return leftPadding + spacing / 2 + spacing * index;
+      // 모든 캔들이 차트 범위 안에 들어오도록 계산
+      final candleCount = data.length;
+      final spacing = chartWidth / (candleCount + 0.5);
+      return leftPadding + spacing + spacing * index;
     }
 
     // 그리기 도구 설정
@@ -126,12 +128,12 @@ class CandleChartPainter extends CustomPainter {
       // X축 레이블
       textPainter.text = TextSpan(
         text: label,
-        style: TextStyle(color: textColor, fontSize: 10),
+        style: TextStyle(color: textColor, fontSize: 9),
       );
       textPainter.layout();
       textPainter.paint(
         canvas,
-        Offset(x - textPainter.width / 2, size.height - bottomPadding + 5),
+        Offset(x - textPainter.width / 2, size.height - bottomPadding + 8),
       );
     }
 
