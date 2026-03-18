@@ -125,28 +125,10 @@ class _MyHomePageState extends State<MyHomePage> {
                 downColor: const Color(0xFF1976D2),
               ),
             ),
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                _buildLegend('상승', const Color(0xFFE53935)),
-                _buildLegend('하락', const Color(0xFF1976D2)),
-              ],
-            ),
           ],
         ),
       ),
       floatingActionButton: null,
-    );
-  }
-
-  Widget _buildLegend(String label, Color color) {
-    return Row(
-      children: [
-        Container(width: 20, height: 20, color: color),
-        const SizedBox(width: 8),
-        Text(label),
-      ],
     );
   }
 }
