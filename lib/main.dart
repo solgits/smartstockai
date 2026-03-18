@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:smartstockai/charts/candle_data.dart';
+import 'package:smartstockai/charts/candlestick_chart.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,26 +13,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'SmartStockAI',
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        useMaterial3: true,
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const MyHomePage(title: 'SmartStockAI - 주식 분석'),
     );
   }
 }
@@ -54,17 +42,35 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
+  late List<CandleData> candleData;
 
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
+  @override
+  void initState() {
+    super.initState();
+    candleData = _generateSampleData();
+  }
+
+  /// 샘플 캔들 데이터 생성
+  List<CandleData> _generateSampleData() {
+    return [
+      CandleData(x: 0, open: 100, high: 105, low: 95, close: 102, label: '1월'),
+      CandleData(x: 1, open: 102, high: 108, low: 100, close: 106, label: '2월'),
+      CandleData(x: 2, open: 106, high: 110, low: 104, close: 108, label: '3월'),
+      CandleData(x: 3, open: 108, high: 112, low: 106, close: 105, label: '4월'),
+      CandleData(x: 4, open: 105, high: 110, low: 100, close: 103, label: '5월'),
+      CandleData(x: 5, open: 103, high: 115, low: 102, close: 114, label: '6월'),
+      CandleData(x: 6, open: 114, high: 116, low: 110, close: 112, label: '7월'),
+      CandleData(x: 7, open: 112, high: 118, low: 111, close: 117, label: '8월'),
+      CandleData(x: 8, open: 117, high: 122, low: 115, close: 120, label: '9월'),
+      CandleData(
+        x: 9,
+        open: 120,
+        high: 125,
+        low: 118,
+        close: 123,
+        label: '10월',
+      ),
+    ];
   }
 
   @override
@@ -85,38 +91,46 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
         child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
+            const Text(
+              '주식 가격 추이',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              height: 400,
+              child: CandlestickChart(
+                data: candleData,
+                upColor: const Color(0xFFE53935),
+                downColor: const Color(0xFF1976D2),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                _buildLegend('상승', const Color(0xFFE53935)),
+                _buildLegend('하락', const Color(0xFF1976D2)),
+              ],
             ),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: null,
+    );
+  }
+
+  Widget _buildLegend(String label, Color color) {
+    return Row(
+      children: [
+        Container(width: 20, height: 20, color: color),
+        const SizedBox(width: 8),
+        Text(label),
+      ],
     );
   }
 }
